@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;background-color:#121411;}body{overscroll-behavior:none;}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary-fixed":"#241a00","surface-container-high":"#292a27","on-primary-fixed":"#1c1b1b","on-primary-container":"#7e7d7d","surface-dim":"#121411","on-primary-fixed-variant":"#474646","on-secondary-fixed":"#410003","inverse-surface":"#e3e3de","error-container":"#93000a","on-primary":"#313030","primary-fixed-dim":"#c8c6c5","on-surface":"#e3e3de","on-secondary":"#680008","surface-container-low":"#1a1c19","on-tertiary":"#3c2f00","secondary-fixed-dim":"#ffb3ac","inverse-primary":"#5f5e5e","on-tertiary-fixed-variant":"#574500","primary-fixed":"#e5e2e1","primary":"#c8c6c5","error":"#ffb4ab","on-secondary-fixed-variant":"#930010","on-tertiary-container":"#987a00","on-surface-variant":"#c4c7c7","on-background":"#e3e3de","background":"#121411","tertiary-container":"#181100","tertiary-fixed-dim":"#e9c349","on-error-container":"#ffdad6","on-secondary-container":"#ffaea6","tertiary":"#e9c349","surface-bright":"#383a36","outline-variant":"#444748","primary-container":"#121212","inverse-on-surface":"#2f312e","secondary-fixed":"#ffdad6","outline":"#8e9192","tertiary-fixed":"#ffe088","secondary-container":"#a40213","surface-container-highest":"#333532","surface":"#121411","surface-container":"#1e201d","surface-container-lowest":"#0d0f0c","surface-variant":"#333532","on-error":"#690005","surface-tint":"#c8c6c5","secondary":"#ffb3ac"}}}}</script></head><body class="bg-background font-body-md text-on-surface flex items-center justify-center min-h-screen" data-mode="connect"><main class="w-full max-w-md"><div class="flex flex-col w-full h-full min-h-[600px] justify-center items-center p-6 relative">
+<!-- Background Texture -->
+<div class="absolute inset-0 z-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 70%);"></div>
+<div class="w-full max-w-[400px] relative z-10">
+<!-- Tab Navigation -->
+<div class="flex justify-center mb-12 relative">
+<div class="flex space-x-12 relative z-10">
+<button class="group flex flex-col items-center relative pb-2 transition-all duration-300" id="tab-login" onclick="switchTab('login')">
+<span class="font-headline-lg text-headline-lg text-on-surface group-hover:text-tertiary transition-colors duration-300">Entrar</span>
+<span class="font-japanese-anchor text-japanese-anchor text-on-surface-variant mt-1 opacity-50 group-hover:opacity-100 transition-opacity duration-300">ログイン</span>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-secondary transition-all duration-300 opacity-0 opacity-100" id="indicator-login"></div>
+</button>
+<button class="group flex flex-col items-center relative pb-2 transition-all duration-300 hover:opacity-100 opacity-50" id="tab-register" onclick="switchTab('register')">
+<span class="font-headline-lg text-headline-lg text-on-surface group-hover:text-tertiary transition-colors duration-300">Criar Conta</span>
+<span class="font-japanese-anchor text-japanese-anchor text-on-surface-variant mt-1 opacity-50 group-hover:opacity-100 transition-opacity duration-300">登録</span>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-secondary transition-all duration-300" id="indicator-register"></div>
+</button>
+</div>
+<!-- Decorative Line -->
+<div class="absolute bottom-0 left-0 w-full h-[1px] bg-outline/20"></div>
+</div>
+<!-- Form Container -->
+<div class="relative bg-[#1A1A1A] p-8 shadow-xl border-t-[2px] border-[#D4AF37]/30 transition-all duration-500 hover:border-[#D4AF37]/60 overflow-hidden min-h-[450px]">
+<!-- Seigaiha Watermark (Simulated with SVG) -->
+<svg class="absolute bottom-0 right-0 w-32 h-32 text-surface-container-low opacity-20 pointer-events-none translate-x-8 translate-y-8" fill="currentColor" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M50 0 A50 50 0 0 0 0 50 A50 50 0 0 0 50 100 A50 50 0 0 0 100 50 A50 50 0 0 0 50 0 Z M50 20 A30 30 0 0 1 80 50 A30 30 0 0 1 50 80 A30 30 0 0 1 20 50 A30 30 0 0 1 50 20 Z"></path>
+</svg>
+<!-- Login Form -->
+<form class="flex flex-col space-y-8 transition-opacity duration-300" id="form-login" onsubmit="window.location.href='{{DATA:SCREEN:SCREEN_19}}'; return false;">
+<!-- Input: E-mail -->
+<div class="relative group">
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface border-b-[1px] border-[#F5F5F0]/30 py-3 pl-2 pr-10 focus:outline-none focus:border-[#F5F5F0] transition-colors duration-300 peer placeholder-transparent" id="email-login" placeholder="E-mail" type="email"/>
+<label class="absolute left-2 top-3 font-label-sm text-label-sm text-on-surface-variant transition-all duration-300 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-tertiary peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px] uppercase tracking-wider" for="email-login">E-mail</label>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant/30 peer-focus:text-tertiary/60 transition-colors duration-300 pointer-events-none" style="font-variation-settings: 'FILL' 0;">mail</span>
+</div>
+<!-- Input: Senha -->
+<div class="relative group">
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface border-b-[1px] border-[#F5F5F0]/30 py-3 pl-2 pr-10 focus:outline-none focus:border-[#F5F5F0] transition-colors duration-300 peer placeholder-transparent" id="password-login" placeholder="Senha" type="password"/>
+<label class="absolute left-2 top-3 font-label-sm text-label-sm text-on-surface-variant transition-all duration-300 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-tertiary peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px] uppercase tracking-wider" for="password-login">Senha</label>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant/30 peer-focus:text-tertiary/60 transition-colors duration-300 pointer-events-none" style="font-variation-settings: 'FILL' 0;">lock</span>
+</div>
+<div class="flex justify-end mt-2">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-tertiary transition-colors duration-300 opacity-100" href="#">Esqueceu a senha?</a>
+</div>
+<!-- Primary Button -->
+<button class="mt-8 relative w-full bg-[#D32F2F] text-[#F5F5F0] py-4 px-6 font-label-sm text-label-sm uppercase tracking-widest overflow-hidden group hover:bg-[#B71C1C] transition-colors duration-300 shadow-md" type="submit">
+<span class="relative z-10 flex items-center justify-between w-full">
+<span>Entrar</span>
+<span class="font-japanese-anchor text-japanese-anchor opacity-70">ログイン</span>
+</span>
+<div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+</button>
+</form>
+<!-- Register Form (Hidden by default) -->
+<form class="flex flex-col space-y-8 opacity-100 transition-opacity duration-300 pointer-events-auto hidden" id="form-register"><!-- Input: Nome -->
+<div class="relative group">
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface border-b-[1px] border-[#F5F5F0]/30 py-3 pl-2 pr-10 focus:outline-none focus:border-[#F5F5F0] transition-colors duration-300 peer placeholder-transparent" id="name-register" placeholder="Nome Completo" type="text"/>
+<label class="absolute left-2 top-3 font-label-sm text-label-sm text-on-surface-variant transition-all duration-300 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-tertiary peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px] uppercase tracking-wider" for="name-register">Nome</label>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant/30 peer-focus:text-tertiary/60 transition-colors duration-300 pointer-events-none" style="font-variation-settings: 'FILL' 0;">person</span>
+</div>
+<!-- Input: E-mail -->
+<div class="relative group">
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface border-b-[1px] border-[#F5F5F0]/30 py-3 pl-2 pr-10 focus:outline-none focus:border-[#F5F5F0] transition-colors duration-300 peer placeholder-transparent" id="email-register" placeholder="E-mail" type="email"/>
+<label class="absolute left-2 top-3 font-label-sm text-label-sm text-on-surface-variant transition-all duration-300 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-tertiary peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px] uppercase tracking-wider" for="email-register">E-mail</label>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant/30 peer-focus:text-tertiary/60 transition-colors duration-300 pointer-events-none" style="font-variation-settings: 'FILL' 0;">mail</span>
+</div>
+<!-- Input: Senha -->
+<div class="relative group">
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface border-b-[1px] border-[#F5F5F0]/30 py-3 pl-2 pr-10 focus:outline-none focus:border-[#F5F5F0] transition-colors duration-300 peer placeholder-transparent" id="password-register" placeholder="Senha" type="password"/>
+<label class="absolute left-2 top-3 font-label-sm text-label-sm text-on-surface-variant transition-all duration-300 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-tertiary peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px] uppercase tracking-wider" for="password-register">Senha</label>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant/30 peer-focus:text-tertiary/60 transition-colors duration-300 pointer-events-none" style="font-variation-settings: 'FILL' 0;">lock</span>
+</div>
+<!-- Input: Confirmar Senha -->
+<div class="relative group">
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface border-b-[1px] border-[#F5F5F0]/30 py-3 pl-2 pr-10 focus:outline-none focus:border-[#F5F5F0] transition-colors duration-300 peer placeholder-transparent" id="confirm-password-register" placeholder="Confirmar Senha" type="password"/>
+<label class="absolute left-2 top-3 font-label-sm text-label-sm text-on-surface-variant transition-all duration-300 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-tertiary peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px] uppercase tracking-wider" for="confirm-password-register">Confirmar Senha</label>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant/30 peer-focus:text-tertiary/60 transition-colors duration-300 pointer-events-none" style="font-variation-settings: 'FILL' 0;">verified_user</span>
+</div>
+<!-- Primary Button -->
+<button class="mt-8 relative w-full bg-[#D32F2F] text-[#F5F5F0] py-4 px-6 font-label-sm text-label-sm uppercase tracking-widest overflow-hidden group hover:bg-[#B71C1C] transition-colors duration-300 shadow-md" type="submit">
+<span class="relative z-10 flex items-center justify-between w-full">
+<span>Criar Conta</span>
+<span class="font-japanese-anchor text-japanese-anchor opacity-70">登録</span>
+</span>
+<div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+</button></form>
+</div>
+</div>
+<!-- Decorative Vertical Japanese Anchor -->
+<div class="absolute right-4 top-1/2 -translate-y-1/2 opacity-20 pointer-events-none [writing-mode:vertical-rl] space-y-4">
+<span class="font-japanese-anchor text-[24px] text-tertiary tracking-widest">黒船寿司</span>
+<div class="h-16 w-[1px] bg-tertiary mx-auto mt-4"></div>
+</div>
+</div>
+<script>
+    function switchTab(tab) {
+        const loginTab = document.getElementById('tab-login');
+        const registerTab = document.getElementById('tab-register');
+        const loginInd = document.getElementById('indicator-login');
+        const registerInd = document.getElementById('indicator-register');
+        
+        const formLogin = document.getElementById('form-login');
+        const formRegister = document.getElementById('form-register');
+
+        if (tab === 'login') {
+            // Update Tabs
+            loginTab.classList.remove('opacity-50');
+            registerTab.classList.add('opacity-50');
+            loginInd.classList.replace('opacity-0', 'opacity-100');
+            registerInd.classList.replace('opacity-100', 'opacity-0');
+
+            // Switch Forms
+            formRegister.classList.replace('opacity-100', 'opacity-0');
+            setTimeout(() => {
+                formRegister.classList.add('hidden');
+                formRegister.classList.remove('pointer-events-auto');
+                formRegister.classList.add('pointer-events-none');
+                
+                formLogin.classList.remove('hidden');
+                // trigger reflow
+                void formLogin.offsetWidth;
+                formLogin.classList.replace('opacity-0', 'opacity-100');
+                formLogin.classList.add('pointer-events-auto');
+            }, 300);
+
+        } else {
+            // Update Tabs
+            registerTab.classList.remove('opacity-50');
+            loginTab.classList.add('opacity-50');
+            registerInd.classList.replace('opacity-0', 'opacity-100');
+            loginInd.classList.replace('opacity-100', 'opacity-0');
+
+            // Switch Forms
+            formLogin.classList.replace('opacity-100', 'opacity-0');
+            formLogin.classList.remove('pointer-events-auto');
+            setTimeout(() => {
+                formLogin.classList.add('hidden');
+                
+                formRegister.classList.remove('hidden');
+                // trigger reflow
+                void formRegister.offsetWidth;
+                formRegister.classList.replace('opacity-0', 'opacity-100');
+                formRegister.classList.remove('pointer-events-none');
+                formRegister.classList.add('pointer-events-auto');
+            }, 300);
+        }
+    }
+</script></main></body></html>

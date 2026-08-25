@@ -1,0 +1,132 @@
+<!DOCTYPE html><html class="dark" lang="pt-br"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;background-color:#121411;}body{overscroll-behavior:none;}}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary-fixed":"#241a00","surface-container-high":"#292a27","on-primary-fixed":"#1c1b1b","on-primary-container":"#7e7d7d","surface-dim":"#121411","on-primary-fixed-variant":"#474646","on-secondary-fixed":"#410003","inverse-surface":"#e3e3de","error-container":"#93000a","on-primary":"#313030","primary-fixed-dim":"#c8c6c5","on-surface":"#e3e3de","on-secondary":"#680008","surface-container-low":"#1a1c19","on-tertiary":"#3c2f00","secondary-fixed-dim":"#ffb3ac","inverse-primary":"#5f5e5e","on-tertiary-fixed-variant":"#574500","primary-fixed":"#e5e2e1","primary":"#c8c6c5","error":"#ffb4ab","on-secondary-fixed-variant":"#930010","on-tertiary-container":"#987a00","on-surface-variant":"#c4c7c7","on-background":"#e3e3de","background":"#121411","tertiary-container":"#181100","tertiary-fixed-dim":"#e9c349","on-error-container":"#ffdad6","on-secondary-container":"#ffaea6","tertiary":"#e9c349","surface-bright":"#383a36","outline-variant":"#444748","primary-container":"#121212","inverse-on-surface":"#2f312e","secondary-fixed":"#ffdad6","outline":"#8e9192","tertiary-fixed":"#ffe088","secondary-container":"#a40213","surface-container-highest":"#333532","surface":"#121411","surface-container":"#1e201d","surface-container-lowest":"#0d0f0c","surface-variant":"#333532","on-error":"#690005","surface-tint":"#c8c6c5","secondary":"#ffb3ac"}}}}</script></head><body class="bg-background font-body-md text-on-surface flex items-center justify-center min-h-screen"><main class="w-full max-w-md"><div class="flex flex-col w-full items-center justify-center py-gutter px-margin-mobile">
+<div class="w-full max-w-[400px] relative mt-16">
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-secondary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-tertiary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+<div class="bg-surface-container-low rounded-xl p-8 relative overflow-hidden shadow-2xl border-t-2 border-tertiary/20">
+<div aria-hidden="true" class="absolute -bottom-16 -right-16 opacity-10 pointer-events-none transition-opacity duration-500 group-hover:opacity-20">
+<svg fill="none" height="200" viewBox="0 0 200 200" width="200" xmlns="http://www.w3.org/2000/svg">
+<path d="M100 0C100 55.2285 55.2285 100 0 100C55.2285 100 100 144.772 100 200C100 144.772 144.772 100 200 100C144.772 100 100 55.2285 100 0Z" fill="currentColor"></path>
+</svg>
+</div>
+<div class="mb-10 relative">
+<div class="absolute top-0 right-0 [writing-mode:vertical-rl] font-japanese-anchor text-japanese-anchor text-outline/40 -mr-4 mt-2 select-none tracking-widest">
+                    パスワードの回復
+                </div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Recuperação</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[85%]">
+                    Enviamos um código de 6 dígitos para o seu e-mail. Por favor, insira-o abaixo.
+                </p>
+</div>
+<form class="space-y-8 relative z-10" id="verification-form" onsubmit="event.preventDefault(); verifyCode();">
+<div class="flex justify-between gap-2" id="code-inputs">
+<input aria-label="Digit 1" class="w-12 h-14 bg-surface-container text-center font-headline-lg text-headline-lg text-on-surface rounded-lg border-b-2 border-inverse-surface/20 focus:border-tertiary focus:outline-none transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text">
+<input aria-label="Digit 2" class="w-12 h-14 bg-surface-container text-center font-headline-lg text-headline-lg text-on-surface rounded-lg border-b-2 border-inverse-surface/20 focus:border-tertiary focus:outline-none transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text">
+<input aria-label="Digit 3" class="w-12 h-14 bg-surface-container text-center font-headline-lg text-headline-lg text-on-surface rounded-lg border-b-2 border-inverse-surface/20 focus:border-tertiary focus:outline-none transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text">
+<input aria-label="Digit 4" class="w-12 h-14 bg-surface-container text-center font-headline-lg text-headline-lg text-on-surface rounded-lg border-b-2 border-inverse-surface/20 focus:border-tertiary focus:outline-none transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text">
+<input aria-label="Digit 5" class="w-12 h-14 bg-surface-container text-center font-headline-lg text-headline-lg text-on-surface rounded-lg border-b-2 border-inverse-surface/20 focus:border-tertiary focus:outline-none transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text">
+<input aria-label="Digit 6" class="w-12 h-14 bg-surface-container text-center font-headline-lg text-headline-lg text-on-surface rounded-lg border-b-2 border-inverse-surface/20 focus:border-tertiary focus:outline-none transition-colors" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text">
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider py-4 rounded-lg relative overflow-hidden group transition-all hover:bg-secondary-container/90" type="submit">
+<span class="relative z-10 flex items-center justify-center gap-2">
+                        Verificar
+                        <span class="font-japanese-anchor text-[10px] opacity-70 mt-0.5">確認</span>
+</span>
+<div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+</button>
+</form>
+<div class="mt-8 text-center">
+<button class="font-label-sm text-label-sm text-tertiary hover:text-tertiary-fixed transition-colors flex items-center justify-center gap-2 mx-auto group">
+<span class="material-symbols-outlined text-[16px] group-hover:-rotate-180 transition-transform duration-500">refresh</span>
+                    Reenviar código
+                    <span class="font-japanese-anchor text-[10px] opacity-60">コードを再送信</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const inputs = document.querySelectorAll('#code-inputs input');
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                
+                if (e.target.value.length === 1) {
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value === '') {
+                    if (index > 0) {
+                        inputs[index - 1].focus();
+                        inputs[index - 1].value = '';
+                    }
+                }
+            });
+
+            
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pastedData = e.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, 6);
+                
+                pastedData.split('').forEach((char, i) => {
+                    if (i < inputs.length) {
+                        inputs[i].value = char;
+                        if (i < inputs.length - 1) {
+                            inputs[i + 1].focus();
+                        } else {
+                            inputs[i].focus();
+                        }
+                    }
+                });
+            });
+        });
+        
+        
+        if(inputs.length > 0) inputs[0].focus();
+    });
+
+    function verifyCode() {
+        const inputs = document.querySelectorAll('#code-inputs input');
+        const code = Array.from(inputs).map(i => i.value).join('');
+        const btn = document.querySelector('button[type="submit"]');
+        
+        if(code.length === 6) {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span>';
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check</span> <span class="ml-2 font-label-sm text-label-sm">Verificado</span>';
+                btn.classList.replace('bg-secondary-container', 'bg-tertiary');
+                btn.classList.replace('text-on-secondary-container', 'text-on-tertiary');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-tertiary', 'bg-secondary-container');
+                    btn.classList.replace('text-on-tertiary', 'text-on-secondary-container');
+                    btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                }, 2000);
+            }, 1500);
+        } else {
+            
+            const container = document.querySelector('.bg-surface-container-low');
+            container.classList.add('animate-[shake_0.5s_ease-in-out]');
+            setTimeout(() => container.classList.remove('animate-[shake_0.5s_ease-in-out]'), 500);
+        }
+    }
+</script>
+<style>
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-5px); }
+    }
+</style></main></body></html>
